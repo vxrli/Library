@@ -1,8 +1,12 @@
 package com.basespringboot.controller;
 
+import com.basespringboot.dto.LoginRequest;
+import com.basespringboot.dto.LoginResponse;
 import com.basespringboot.dto.UserRequest;
 import com.basespringboot.dto.UserResponse;
 import com.basespringboot.service.UserService;
+
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -21,13 +25,7 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody UserRequest request) {
-        boolean isAuthenticated = userService.login(request.getUsername(), request.getPassword());
-        
-        if (isAuthenticated) {
-            return "Login successful";
-        } else {
-            throw new RuntimeException("Invalid credentials (401)");
-        }
+    public LoginResponse login(@Valid @RequestBody LoginRequest request) {
+        return userService.authenticate(request);
     }
 }
