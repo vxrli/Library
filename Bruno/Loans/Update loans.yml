@@ -5,7 +5,21 @@ info:
 
 http:
   method: PUT
-  url: ""
+  url: http://localhost:8084/loans/1
+  body:
+    type: json
+    data: |-
+      {
+        "id": 1,
+        "bookId": 5,
+        "bookTitle": "Harry Potter à l'école des sorciers",
+        "memberId": 1,
+        "memberName": "Dupont Marie",
+        "loanDate": "2026-12-03",
+        "expectedReturnDate": "2026-12-18",
+        "actualReturnDate": null,
+        "returned": false
+      }
   auth: inherit
 
 settings:
