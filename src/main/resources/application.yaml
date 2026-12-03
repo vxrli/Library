@@ -19,3 +19,9 @@ spring:
       hibernate:
         format_sql: true
     open-in-view: false
+
+app:
+  jwt:
+    # Clé HS256 : au moins 32 caractères. À surcharger via la variable d'environnement JWT_SECRET.
+    secret: ${JWT_SECRET:baseSpringBoot-jwt-secret-key-change-me-in-production-0123456789}
+    access-token-validity-ms: 900000
