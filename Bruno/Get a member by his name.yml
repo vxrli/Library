@@ -1,5 +1,5 @@
 info:
-  name: Get a member by his firstname
+  name: Get a member by his name
   type: http
   seq: 9
 

@@ -4,6 +4,9 @@ import com.basespringboot.dto.MembersRequest;
 import com.basespringboot.dto.MembersResponse;
 import com.basespringboot.entity.Members;
 import com.basespringboot.repository.MembersRepository;
+
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,14 +14,13 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
+
 @Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true) 
 public class MembersServiceImpl implements MembersService {
 
     private final MembersRepository membersRepository;
-
-    public MembersServiceImpl(MembersRepository membersRepository) {
-        this.membersRepository = membersRepository;
-    }
 
     @Override
     @Transactional
