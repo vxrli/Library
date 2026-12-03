@@ -1,10 +1,12 @@
 package com.basespringboot.service;
 
+import com.basespringboot.dto.LoginRequest;
 import com.basespringboot.dto.UserRequest;
 import com.basespringboot.dto.UserResponse;
 import com.basespringboot.entity.User;
 import com.basespringboot.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -12,6 +14,7 @@ import org.springframework.stereotype.Service;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder; 
 
     @Override
     public UserResponse createUser(UserRequest request) {
@@ -22,8 +25,9 @@ public class UserServiceImpl implements UserService {
 
         User user = new User();
         user.setUsername(request.getUsername());
-        user.setPassword(request.getPassword());
+        
 
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
 
         User savedUser = userRepository.save(user);
 
@@ -31,13 +35,16 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public boolean login(String username, String password) {
-        if (username.equals("admin") && password.equals("admin")) {
-            return true;
+    public User authenticate(LoginRequest request) {
+        
+
+        User user = userRepository.findByUsername(request.getUsername())
+                .orElseThrow(() -> new RuntimeException("Invalid credentials"));
+
+        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
+            throw new RuntimeException("Invalid credentials");
         }
 
-        return userRepository.findByUsername(username)
-                .map(user -> user.getPassword().equals(password))
-                .orElse(false);
+        return user;
     }
 }

@@ -1,13 +1,12 @@
 package com.basespringboot.service;
 
 import com.basespringboot.dto.LoginRequest;
-import com.basespringboot.dto.LoginResponse;
 import com.basespringboot.dto.UserRequest;
 import com.basespringboot.dto.UserResponse;
+import com.basespringboot.entity.User;
 
 public interface UserService {
-    
     UserResponse createUser(UserRequest request);
-
-    LoginResponse authenticate(LoginRequest request);
+    
+    User authenticate(LoginRequest request); 
 }
