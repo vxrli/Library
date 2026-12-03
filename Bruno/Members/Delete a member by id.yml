@@ -1,11 +1,11 @@
 info:
-  name: Delete loan
+  name: Delete a member by id
   type: http
-  seq: 14
+  seq: 6
 
 http:
   method: DELETE
-  url: DELETE http://localhost:8084/loans/1
+  url: http://localhost:8084/members/1
   auth: inherit
 
 settings:

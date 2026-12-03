@@ -1,10 +1,10 @@
 info:
-  name: Update loans
+  name: Get all loans
   type: http
-  seq: 13
+  seq: 3
 
 http:
-  method: PUT
+  method: GET
   url: ""
   auth: inherit
 

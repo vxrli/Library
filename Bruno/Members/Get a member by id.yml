@@ -1,7 +1,7 @@
 info:
   name: Get a member by id
   type: http
-  seq: 8
+  seq: 2
 
 http:
   method: GET
