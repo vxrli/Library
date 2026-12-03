@@ -17,7 +17,7 @@ public class UserServiceImpl implements UserService {
     public UserResponse createUser(UserRequest request) {
 
         if (userRepository.findByUsername(request.getUsername()).isPresent()) {
-            throw new RuntimeException("Ce nom d'utilisateur est déjà pris");
+            throw new RuntimeException("This username is already taken: " + request.getUsername());
         }
 
         User user = new User();
