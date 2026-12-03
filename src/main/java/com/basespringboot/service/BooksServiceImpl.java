@@ -4,19 +4,21 @@ import com.basespringboot.dto.BooksRequest;
 import com.basespringboot.dto.BooksResponse;
 import com.basespringboot.entity.Books;
 import com.basespringboot.repository.BooksRepository;
+
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+
 @Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true) 
 public class BooksServiceImpl implements BooksService {
 
     private final BooksRepository booksRepository;
-
-    public BooksServiceImpl(BooksRepository booksRepository) {
-        this.booksRepository = booksRepository;
-    }
 
     @Override
     @Transactional
