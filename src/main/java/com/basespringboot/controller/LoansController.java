@@ -43,6 +43,11 @@ public class LoansController {
         return loansService.getLoansByBook(bookId);
     }
 
+    @PutMapping("/{id}")
+    public LoansResponse updateLoan(@PathVariable Long id, @Valid @RequestBody LoansRequest loansRequest) {
+        return loansService.updateLoan(id, loansRequest);
+    }
+
     @PatchMapping("/{id}/return")
     public LoansResponse returnLoan(@PathVariable Long id) {
         return loansService.returnLoan(id);

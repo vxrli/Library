@@ -16,6 +16,8 @@ public interface LoansService {
     List<LoansResponse> getLoansByMember(Long memberId);
  
     List<LoansResponse> getLoansByBook(Long bookId);
+
+    LoansResponse updateLoan(Long id, LoansRequest loansRequest);
  
     LoansResponse returnLoan(Long id);
  

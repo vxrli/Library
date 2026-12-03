@@ -125,4 +125,34 @@ public class LoansServiceImpl implements LoansService {
                 loan.isReturned()
         );
     }
+
+
+
+    @Override
+    @Transactional
+    public LoansResponse updateLoan(Long id, LoansRequest request) {
+        Loans loan = findLoan(id);
+        Members member = membersRepository.findById(request.memberId())
+                .orElseThrow(() -> notFound("Member", request.memberId()));
+ 
+        // Changement de livre : on ajuste le stock des deux livres si l'emprunt est en cours
+        if (!loan.getBook().getId().equals(request.bookId())) {
+            Books newBook = booksRepository.findById(request.bookId())
+                    .orElseThrow(() -> notFound("Book", request.bookId()));
+            if (!loan.isReturned()) {
+                if (newBook.getStock() <= 0) {
+                    throw new ResponseStatusException(HttpStatus.CONFLICT, "Book out of stock: " + newBook.getTitle());
+                }
+                loan.getBook().setStock(loan.getBook().getStock() + 1);
+                newBook.setStock(newBook.getStock() - 1);
+            }
+            loan.setBook(newBook);
+        }
+ 
+        loan.setMember(member);
+        loan.setLoanDate(request.loanDate());
+        loan.setExpectedReturnDate(request.expectedReturnDate());
+ 
+        return toResponse(loan);
+    }
 }
