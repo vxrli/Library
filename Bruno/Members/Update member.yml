@@ -1,0 +1,26 @@
+info:
+  name: Update member
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: http://localhost:8084/members/2
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Dupont",
+        "firstName": "Marie",
+        "email": "marie.dupont@example.com",
+        "phone": "0699887766",
+        "inscriptionDate": "2026-01-15"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
