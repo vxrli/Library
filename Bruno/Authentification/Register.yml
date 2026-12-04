@@ -13,7 +13,6 @@ http:
         "username": "admin",
         "password": "1234"
       }
-  auth: inherit
 
 settings:
   encodeUrl: true

@@ -17,7 +17,7 @@ config:
 request:
   auth:
     type: bearer
-    token: eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTYzMDU0OTAsInN1YiI6ImFkbWluIiwiaWF0IjoxNzk2MzA0NTkwfQ.bnR5tEwmsReJ1hwQY_XQl1w_HqSpPlaUoDvoqWLggfo
+    token: eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTYzNjc0ODMsInN1YiI6ImFkbWluIiwiaWF0IjoxNzk2MzY2NTgzfQ.RDYjyRUfNN04Eyp-slkvHflgQ3-WobYUhpQ-35jC9RI
 bundled: false
 extensions:
   bruno:
